@@ -4,6 +4,8 @@ A subscription management dashboard: track recurring payments, see what is due n
 
 **Live demo:** https://subly-dashboard-chi.vercel.app
 
+![Subly dashboard on desktop and phone](docs/screenshots/subly-1-cover.png)
+
 **Stack:** React 19, TypeScript, Tailwind CSS 4, Framer Motion, Recharts, Lucide icons, React Router, Vite.
 
 ## Run it
