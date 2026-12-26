@@ -1,0 +1,241 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/onest';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Design tokens ---------- */
+
+:root {
+  color-scheme: light;
+
+  --bg: #f4f5fb;
+  --sidebar: #ffffff;
+  --surface: #ffffff;
+  --raised: #ffffff;
+  --inset: #f5f6fb;
+  --line: #e4e7f0;
+  --line-strong: #cbd2e1;
+  --hover: rgb(15 23 42 / 0.045);
+
+  --ink: #0f172a;
+  --muted: #56647c;
+
+  --primary: #7c5cfc;
+  --primary-fill: #7250f8;
+  --primary-ink: #5a39e0;
+  --primary-soft: rgb(124 92 252 / 0.11);
+  --secondary: #0891b2;
+  --secondary-soft: rgb(8 145 178 / 0.12);
+  --success: #10b981;
+  --success-ink: #047857;
+  --success-soft: rgb(16 185 129 / 0.13);
+  --warning: #f59e0b;
+  --warning-ink: #a24a07;
+  --warning-soft: rgb(245 158 11 / 0.16);
+  --danger: #e5484d;
+  --danger-ink: #bf2430;
+  --danger-soft: rgb(229 72 77 / 0.11);
+
+  /* Category colors: order checked for color-blind separation on white. */
+  --cat-entertainment: #6d4bf6;
+  --cat-design: #e5484d;
+  --cat-ai: #0891b2;
+  --cat-shopping: #d98a06;
+  --cat-music: #db4694;
+  --cat-health: #6f9612;
+  --cat-productivity: #2563eb;
+  --cat-storage: #0e9f6e;
+  --cat-other: #7b8798;
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.1);
+  --shadow-pop: 0 2px 6px rgb(15 23 42 / 0.06), 0 24px 56px -16px rgb(15 23 42 / 0.28);
+  --glass: rgb(255 255 255 / 0.76);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg: #0b1020;
+  --sidebar: #111827;
+  --surface: #151e30;
+  --raised: #1a2439;
+  --inset: #0f1728;
+  --line: rgb(148 163 184 / 0.14);
+  --line-strong: rgb(148 163 184 / 0.28);
+  --hover: rgb(148 163 184 / 0.09);
+
+  --ink: #f8fafc;
+  --muted: #94a3b8;
+
+  --primary-ink: #b5a6ff;
+  --primary-soft: rgb(124 92 252 / 0.18);
+  --secondary: #22d3ee;
+  --secondary-soft: rgb(34 211 238 / 0.13);
+  --success-ink: #34d399;
+  --success-soft: rgb(16 185 129 / 0.15);
+  --warning-ink: #fbbf24;
+  --warning-soft: rgb(245 158 11 / 0.15);
+  --danger: #ef5b5b;
+  --danger-ink: #fb9094;
+  --danger-soft: rgb(239 91 91 / 0.15);
+
+  --cat-entertainment: #8468fd;
+  --cat-design: #ef5b5b;
+  --cat-ai: #0fa5c4;
+  --cat-shopping: #d98a06;
+  --cat-music: #e0559c;
+  --cat-health: #7fa616;
+  --cat-productivity: #3b82f6;
+  --cat-storage: #0e9f6e;
+  --cat-other: #7b8aa3;
+
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 12px 32px -20px rgb(0 0 0 / 0.7);
+  --shadow-pop: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 28px 64px -16px rgb(0 0 0 / 0.75);
+  --glass: rgb(11 16 32 / 0.74);
+}
+
+@theme inline {
+  --font-sans: 'Onest Variable', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+
+  --color-bg: var(--bg);
+  --color-sidebar: var(--sidebar);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-inset: var(--inset);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-hover: var(--hover);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-fill: var(--primary-fill);
+  --color-primary-ink: var(--primary-ink);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-success: var(--success);
+  --color-success-ink: var(--success-ink);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-ink: var(--warning-ink);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-ink: var(--danger-ink);
+  --color-danger-soft: var(--danger-soft);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-pop: var(--shadow-pop);
+}
+
+/* ---------- Base ---------- */
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.018em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role='button'],
+  select,
+  label:has(input[type='radio']),
+  label:has(input[type='checkbox']) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgb(124 92 252 / 0.35);
+  }
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility glass {
+  background: var(--glass);
+  backdrop-filter: blur(16px) saturate(1.3);
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Diagonal texture for money that is scheduled but not yet charged. */
+@utility hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--hatch, var(--primary)) 0 3px,
+    color-mix(in srgb, var(--hatch, var(--primary)) 38%, transparent) 3px 7px
+  );
+}
+
+/* Recharts: no focus ring on the plot itself, our tooltips do the work. */
+.recharts-wrapper *:focus:not(:focus-visible) {
+  outline: none;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton {
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--hover) 25%, var(--line-strong) 50%, var(--hover) 75%) 0 0 / 200% 100%;
+  opacity: 0.7;
+  animation: shimmer 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

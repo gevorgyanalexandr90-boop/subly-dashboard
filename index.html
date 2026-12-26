@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B1020" />
+    <meta
+      name="description"
+      content="Subly keeps every subscription, renewal date and price rise in one calm dashboard."
+    />
+    <title>Subly: smart subscription management</title>
+    <script>
+      // Apply the saved theme before first paint so the page never flashes.
+      try {
+        const saved = JSON.parse(localStorage.getItem('subly:v1') || '{}');
+        const theme = saved.settings?.theme ?? 'dark';
+        const dark = theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
